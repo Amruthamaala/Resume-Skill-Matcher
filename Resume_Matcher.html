@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Resume Skill Matcher</title>
+    <style>
+        /* --- Basic Page Styling --- */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #2f3640;
+        }
+
+        textarea {
+            width: 80%;
+            max-width: 600px;
+            height: 150px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            resize: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            font-size: 16px;
+            background-color: #4cd137;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #44bd32;
+        }
+
+        .result {
+            margin-top: 25px;
+            width: 80%;
+            max-width: 600px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .matched { color: green; font-weight: bold; }
+        .missing { color: red; font-weight: bold; }
+
+        .progress-container {
+            width: 100%;
+            background: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background-color: #4cd137;
+            width: 0%;
+            text-align: center;
+            color: white;
+            line-height: 20px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Interactive Resume Skill Matcher</h2>
+
+<!-- --- Step 1: Resume Input --- -->
+<textarea id="resumeText" placeholder="Paste your resume text here..."></textarea>
+<br>
+<!-- --- Step 2: Analyze Button --- -->
+<button onclick="analyzeResume()">Analyze Resume</button>
+
+<!-- --- Step 3: Result Section --- -->
+<div class="result" id="result" style="display:none;">
+    <p id="matchedSkills"></p>
+    <p id="missingSkills"></p>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+</div>
+
+<script>
+function analyzeResume() {
+    // --- Get resume text and convert to lowercase ---
+    let resume = document.getElementById("resumeText").value.toLowerCase().trim();
+
+    if(resume === "") {
+        alert("Please paste your resume text!");
+        return;
+    }
+
+    // --- List of technical skills ---
+    const techSkills = ["java", "python", "html", "css", "javascript", "sql", "data structures", "oops"];
+
+    let matched = [];
+    let missing = [];
+
+    // --- Check each skill ---
+    for(let skill of techSkills){
+        if(resume.includes(skill)){
+            matched.push(skill);
+        } else {
+            missing.push(skill);
+        }
+    }
+
+    // --- Calculate match percentage ---
+    let percentage = Math.round((matched.length / techSkills.length) * 100);
+
+    // --- Display result ---
+    document.getElementById("result").style.display = "block";
+    document.getElementById("matchedSkills").innerHTML = "<b>Matched Skills:</b> <span class='matched'>" + matched.join(", ") + "</span>";
+    document.getElementById("missingSkills").innerHTML = "<b>Missing Skills:</b> <span class='missing'>" + missing.join(", ") + "</span>";
+
+    // --- Update progress bar ---
+    const progressBar = document.getElementById("progressBar");
+    progressBar.style.width = percentage + "%";
+    progressBar.textContent = percentage + "%";
+}
+</script>
+
+</body>
+</html>
